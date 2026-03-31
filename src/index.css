@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #00D4FF;
+  --secondary: #7C3AED;
+  --accent: #10B981;
+  --danger: #EF4444;
+  --bg-dark: #0A0E1A;
+  --bg-card: #111827;
+  --bg-surface: #1F2937;
+  --text-primary: #F9FAFB;
+  --text-muted: #6B7280;
+  --border-glow: rgba(0,212,255,0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.dropzone-container {
+  @apply border-2 border-dashed border-gray-600 rounded-2xl p-12 text-center cursor-pointer transition-all duration-300 bg-bg-card;
+}
+
+.dropzone-container:hover {
+  @apply border-primary bg-bg-surface;
+}
+
+.glow-button {
+  @apply relative overflow-hidden px-8 py-4 bg-primary text-bg-dark font-bold rounded-xl transition-all duration-300;
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.question-card {
+  @apply bg-bg-card border border-gray-700 rounded-xl p-6 mb-4;
+}
+
+.option-btn {
+  @apply w-full p-3 mb-2 text-left border border-gray-600 rounded-lg transition-all duration-200;
+}
+
+.option-btn:hover {
+  @apply border-primary bg-bg-surface;
+}
+
+.option-btn.selected {
+  @apply border-primary bg-primary/10;
+}
+
+.option-btn.correct {
+  @apply border-accent bg-accent/20 text-accent;
+}
+
+.option-btn.wrong {
+  @apply border-danger bg-danger/20 text-danger;
+}
+
+.type-badge {
+  @apply px-3 py-1 text-xs font-bold rounded-full border;
+}
+
+.progress-track {
+  @apply w-full h-2 bg-gray-700 rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-gradient-to-r from-primary to-secondary rounded-full;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
+}
+
+.medical-spinner {
+  @apply text-6xl text-primary;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.sidebar {
+  @apply w-64 bg-bg-card border-r border-gray-800 p-4;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 p-3 rounded-lg text-text-muted hover:bg-bg-surface hover:text-primary transition-all cursor-pointer;
+}
+
+.sidebar-item.active {
+  @apply bg-primary/10 text-primary border-l-4 border-primary;
+}
+
+.config-panel {
+  @apply bg-bg-card rounded-xl p-6 border border-gray-700;
+}
+
+.slider-row {
+  @apply flex items-center gap-4 py-3;
+}
+
+.slider-row input[type="range"] {
+  @apply flex-1 h-2 bg-gray-700 rounded-full appearance-none cursor-pointer;
+}
+
+.slider-row input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-5 h-5 bg-primary rounded-full cursor-pointer;
+}
+
+.total-display {
+  @apply flex justify-between items-center p-4 bg-bg-surface rounded-lg text-xl font-bold;
+}
+
+.subject-grid {
+  @apply grid grid-cols-2 gap-2;
+}
+
+.subj-btn {
+  @apply p-2 text-sm border border-gray-600 rounded-lg transition-all;
+}
+
+.subj-btn.active {
+  @apply border-primary bg-primary/20 text-primary;
+}
+
+.reveal-btn {
+  @apply mt-4 px-4 py-2 bg-secondary/20 text-secondary rounded-lg hover:bg-secondary/30 transition-all;
+}
+
+.answer-panel {
+  @apply mt-4 p-4 bg-accent/10 border border-accent/30 rounded-lg;
+}
+
+.loader-wrapper {
+  @apply flex flex-col items-center justify-center p-12;
+}
